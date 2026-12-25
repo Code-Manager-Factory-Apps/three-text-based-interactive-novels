@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <!-- Sky & Luminous Horizon Gradients -->
+    <linearGradient id="sky-powder" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111415"/>
+      <stop offset="38%" stop-color="#191d1e"/>
+      <stop offset="68%" stop-color="#5a492e"/>
+      <stop offset="88%" stop-color="#c99e58"/>
+      <stop offset="100%" stop-color="#e3ba76"/>
+    </linearGradient>
+
+    <radialGradient id="horizon-glow" cx="50%" cy="56%" r="48%">
+      <stop offset="0%" stop-color="#f4eddd" stop-opacity="0.92"/>
+      <stop offset="28%" stop-color="#e3ba76" stop-opacity="0.72"/>
+      <stop offset="62%" stop-color="#8b6b38" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#111415" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="cannon-flash" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f4eddd" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#e3ba76" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#e3ba76" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="smoke-grad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e3ba76" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#bdb6a9" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#1c2021" stop-opacity="0.85"/>
+    </linearGradient>
+
+    <linearGradient id="ground-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222627"/>
+      <stop offset="35%" stop-color="#181b1c"/>
+      <stop offset="100%" stop-color="#111415"/>
+    </linearGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="65%">
+      <stop offset="55%" stop-color="#111415" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#111415" stop-opacity="0.75"/>
+    </radialGradient>
+
+    <!-- Engraving Crosshatch Patterns -->
+    <pattern id="hatch-sky" width="8" height="6" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="3" x2="8" y2="3" stroke="#e3ba76" stroke-width="0.55" stroke-opacity="0.16"/>
+    </pattern>
+
+    <pattern id="hatch-diag-a" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#111415" stroke-width="1.15" stroke-opacity="0.65"/>
+    </pattern>
+
+    <pattern id="hatch-diag-b" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#111415" stroke-width="1.1" stroke-opacity="0.55"/>
+    </pattern>
+
+    <pattern id="hatch-brass" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#e3ba76" stroke-width="0.75" stroke-opacity="0.34"/>
+    </pattern>
+
+    <pattern id="hatch-cross-dense" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0,0 L6,6 M6,0 L0,6" stroke="#111415" stroke-width="0.9" stroke-opacity="0.62"/>
+    </pattern>
+
+    <!-- Fine Engraving Grain -->
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="17" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="mono"/>
+      <feComponentTransfer in="mono" result="contrast">
+        <feFuncR type="linear" slope="1.5" intercept="-0.25"/>
+        <feFuncG type="linear" slope="1.5" intercept="-0.25"/>
+        <feFuncB type="linear" slope="1.5" intercept="-0.25"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- Base Sky -->
+  <rect width="800" height="500" fill="url(#sky-powder)"/>
+  <rect width="800" height="330" fill="url(#hatch-sky)"/>
+  <ellipse cx="400" cy="275" rx="390" ry="190" fill="url(#horizon-glow)"/>
+
+  <!-- Engraved Sky Rays / Atmospheric Engraving Lines -->
+  <g stroke="#e3ba76" stroke-opacity="0.2" stroke-width="0.9" fill="none">
+    <path d="M40,65 Q220,52 400,62 T760,55"/>
+    <path d="M20,95 Q200,84 410,92 T780,86"/>
+    <path d="M10,126 Q230,118 420,124 T790,118"/>
+    <path d="M0,156 Q240,148 430,154 T800,148"/>
+    <path d="M0,185 Q240,178 430,182 T800,177"/>
+  </g>
+
+  <!-- Distant Mountain & Ridge Silhouette -->
+  <path d="M0,255 L85,232 L175,244 L260,218 L345,236 L440,224 L540,242 L645,214 L735,228 L800,215 L800,340 L0,340 Z" fill="#2a2822"/>
+  <path d="M0,255 L85,232 L175,244 L260,218 L345,236 L440,224 L540,242 L645,214 L735,228 L800,215 L800,340 L0,340 Z" fill="url(#hatch-diag-a)"/>
+
+  <!-- Fortress Bastion Silhouette (Left-Center Midground) -->
+  <g id="fortress">
+    <!-- Main fortress hill & glacis -->
+    <path d="M0,295 L70,255 L140,248 L270,246 L310,275 L340,305 L0,315 Z" fill="#1c2021"/>
+    <!-- Star-fort bastion walls, merlons, watchtower -->
+    <path d="M52,258 L52,202 L66,202 L66,192 L78,192 L78,202 L92,202 L92,192 L104,192 L104,202 L118,202 L118,176 L130,166 L142,176 L142,198 L162,198 L162,188 L176,188 L176,198 L192,198 L192,188 L206,188 L206,198 L226,198 L226,186 L242,186 L242,198 L266,204 L286,256 Z" fill="#111415"/>
+    <!-- Fortress masonry & rim highlights -->
+    <path d="M118,176 L130,166 L142,176 M52,202 L118,202 M142,198 L266,204 L286,256" stroke="#e3ba76" stroke-width="1.3" stroke-opacity="0.7" fill="none"/>
+    <g stroke="#e3ba76" stroke-width="0.75" stroke-opacity="0.35">
+      <line x1="65" y1="214" x2="255" y2="216"/>
+      <line x1="60" y1="226" x2="265" y2="229"/>
+      <line x1="58" y1="238" x2="274" y2="242"/>
+      <line x1="128" y1="176" x2="128" y2="245"/>
+      <line x1="184" y1="200" x2="184" y2="248"/>
+      <line x1="234" y1="202" x2="234" y2="250"/>
+    </g>
+    <!-- Embrasure & distant cannon flash -->
+    <circle cx="214" cy="206" r="24" fill="url(#cannon-flash)"/>
+    <circle cx="152" cy="208" r="14" fill="url(#cannon-flash)"/>
+    <rect x="210" y="203" width="8" height="5" fill="#f4eddd"/>
+  </g>
+
+  <!-- Billowing Fortress Cannon Smoke Plumes -->
+  <g id="fortress-smoke">
+    <!-- Main smoke column rising from bastion into upper sky -->
+    <path d="M214,205 C235,182 260,175 288,162 C278,136 305,112 342,115 C355,82 405,68 448,88 C482,62 548,72 572,108 C610,104 648,130 638,164 C605,172 565,165 535,152 C505,170 458,172 426,154 C395,174 345,178 314,166 C285,188 252,198 214,205 Z" fill="url(#smoke-grad)"/>
+    <!-- Secondary dark smoke folds -->
+    <path d="M154,205 C165,176 196,162 228,158 C238,128 274,108 312,118 C335,134 318,168 278,172 C245,190 198,200 154,205 Z" fill="#1c2021" fill-opacity="0.72"/>
+    <path d="M214,205 C235,182 260,175 288,162 C278,136 305,112 342,115 C355,82 405,68 448,88" fill="none" stroke="#e3ba76" stroke-width="1.2" stroke-opacity="0.55"/>
+    <!-- Engraved curl lines inside smoke -->
+    <g stroke="#f4eddd" stroke-opacity="0.28" stroke-width="0.9" fill="none">
+      <path d="M295,148 C312,126 348,124 368,136"/>
+      <path d="M358,118 C382,92 428,90 452,112"/>
+      <path d="M465,104 C495,84 538,90 558,114"/>
+      <path d="M325,156 C355,168 395,160 416,144"/>
+    </g>
+    <!-- Crosshatching on shadowed underside of smoke -->
+    <path d="M250,185 C295,178 345,178 395,165 C435,176 490,175 535,152 C565,165 605,170 632,160 C598,185 520,192 465,184 C405,195 315,194 250,185 Z" fill="url(#hatch-diag-b)" opacity="0.65"/>
+  </g>
+
+  <!-- Midground Rolling Battlefield & Distant Troops -->
+  <path d="M0,295 Q180,274 370,292 T800,278 L800,500 L0,500 Z" fill="#23221d"/>
+  <path d="M0,295 Q180,274 370,292 T800,278 L800,360 L0,360 Z" fill="url(#hatch-brass)"/>
+  <path d="M0,295 Q180,274 370,292 T800,278" fill="none" stroke="#e3ba76" stroke-width="1.2" stroke-opacity="0.55"/>
+
+  <!-- Distant Bayonet Line & Gabion Earthworks (Left Midground) -->
+  <g stroke="#111415" stroke-width="1.4" stroke-linecap="round">
+    <line x1="88" y1="276" x2="88" y2="290"/><line x1="85" y1="265" x2="89" y2="280"/>
+    <line x1="99" y1="275" x2="99" y2="289"/><line x1="96" y1="264" x2="100" y2="279"/>
+    <line x1="110" y1="274" x2="110" y2="288"/><line x1="107" y1="263" x2="111" y2="278"/>
+    <line x1="121" y1="275" x2="121" y2="289"/><line x1="118" y1="264" x2="122" y2="279"/>
+    <line x1="132" y1="276" x2="132" y2="290"/><line x1="129" y1="265" x2="133" y2="280"/>
+  </g>
+
+  <!-- Flanking Background Cavalry Silhouettes (Right & Left of Center) -->
+  <!-- Secondary Rider Left-Rear -->
+  <g transform="translate(215, 250) scale(0.58)" opacity="0.88">
+    <path d="M-40,58 C-25,38 -5,30 22,32 C38,20 55,6 68,2 C74,10 66,24 58,34 C72,42 86,52 98,64 L88,68 C74,56 60,48 44,44 C32,58 18,74 12,92 L3,88 C10,72 18,56 26,44 C8,46 -12,48 -28,60 C-38,76 -52,92 -66,102 L-72,94 C-58,82 -48,68 -40,58 Z" fill="#181b1c"/>
+    <path d="M6,32 L14,-2 L30,-4 L28,32 Z" fill="#181b1c"/>
+    <circle cx="22" cy="-12" r="7" fill="#181b1c"/>
+    <path d="M12,-14 L32,-18 L28,-10 L14,-8 Z" fill="#181b1c"/>
+    <line x1="28" y1="6" x2="62" y2="-38" stroke="#181b1c" stroke-width="2.5"/>
+  </g>
+
+  <!-- Secondary Rider Right-Rear -->
+  <g transform="translate(555, 258) scale(0.52)" opacity="0.84">
+    <path d="M-40,58 C-25,38 -5,30 22,32 C38,20 55,6 68,2 C74,10 66,24 58,34 C72,42 86,52 98,64 L88,68 C74,56 60,48 44,44 C32,58 18,74 12,92 L3,88 C10,72 18,56 26,44 C8,46 -12,48 -28,60 C-38,76 -52,92 -66,102 L-72,94 C-58,82 -48,68 -40,58 Z" fill="#181b1c"/>
+    <path d="M6,32 L14,-2 L30,-4 L28,32 Z" fill="#181b1c"/>
+    <circle cx="22" cy="-12" r="7" fill="#181b1c"/>
+    <line x1="28" y1="6" x2="54" y2="-34" stroke="#181b1c" stroke-width="2.5"/>
+  </g>
+
+  <!-- Dust Clouds Kicked Up Around Hooves -->
+  <g fill="#e3ba76" fill-opacity="0.24">
+    <ellipse cx="330" cy="346" rx="68" ry="18"/>
+    <ellipse cx="445" cy="352" rx="82" ry="20"/>
+    <ellipse cx="525" cy="342" rx="48" ry="13"/>
+  </g>
+
+  <!-- FOCAL SUBJECT: Charging Cavalry Officer Centered at (400, 260) -->
+  <g id="focal-cavalry" transform="translate(400, 260)">
+    <!-- Streaming Regimental Pennant / Guidon -->
+    <path d="M-28,-56 C-62,-62 -98,-46 -136,-54 C-112,-38 -82,-34 -124,-22 C-85,-22 -52,-34 -24,-34 Z" fill="#111415" stroke="#e3ba76" stroke-width="1.1"/>
+    <path d="M-32,-46 C-64,-48 -92,-38 -118,-42" stroke="#e3ba76" stroke-width="0.9" stroke-opacity="0.65" fill="none"/>
+
+    <!-- Flowing Horse Tail -->
+    <path d="M-66,22 C-96,24 -124,42 -142,68 C-118,56 -96,46 -72,40 C-88,54 -102,72 -114,88 C-92,72 -74,52 -58,36 Z" fill="#111415"/>
+    <path d="M-70,26 C-96,32 -118,48 -132,64 M-68,32 C-88,44 -104,62 -112,76" stroke="#e3ba76" stroke-width="0.9" stroke-opacity="0.55" fill="none"/>
+
+    <!-- Horse Body, Neck, Head & Muscular Legs -->
+    <path d="
+      M -68,22
+      C -56,2 -22,-8 14,-6
+      C 32,-26 48,-50 68,-64
+      C 76,-68 84,-64 88,-54
+      C 94,-42 104,-28 108,-18
+      C 102,-10 92,-8 82,-14
+      C 74,-20 68,-26 60,-24
+      C 54,-8 52,12 50,26
+      C 68,34 88,48 104,66
+      L 96,74
+      C 78,58 60,48 42,42
+      C 38,60 44,78 52,96
+      L 41,100
+      C 30,80 24,58 24,38
+      C 2,40 -20,38 -38,34
+      C -48,54 -66,76 -88,96
+      L -97,89
+      C -76,70 -62,50 -56,30
+      C -62,48 -68,68 -70,88
+      L -80,86
+      C -78,64 -74,44 -68,22 Z"
+      fill="#111415"/>
+
+    <!-- Horse Mane & Bridle Rim Highlights -->
+    <path d="M16,-6 C34,-26 50,-50 68,-64 C76,-68 84,-64 88,-54 C94,-42 104,-28 108,-18" fill="none" stroke="#f4eddd" stroke-width="1.6" stroke-opacity="0.85"/>
+    <path d="M14,-4 C30,-22 44,-42 58,-54 M22,2 C38,-14 50,-32 62,-44" stroke="#e3ba76" stroke-width="0.9" stroke-opacity="0.5" fill="none"/>
+    <!-- Saddlecloth & Stirrup -->
+    <path d="M-36,2 L16,0 L12,26 L-34,24 Z" fill="#1c2021" stroke="#e3ba76" stroke-width="1"/>
+    <path d="M-12,24 L-16,52 L-6,54" fill="none" stroke="#e3ba76" stroke-width="1.3" stroke-opacity="0.8"/>
+
+    <!-- Officer Torso, Cloak, Bicorne Hat & Raised Saber -->
+    <path d="M-18,-54 C-46,-46 -72,-28 -96,-4 C-72,-6 -48,-12 -24,-14 Z" fill="#111415" stroke="#e3ba76" stroke-width="1"/>
+    <path d="M-24,-56 L8,-58 L14,-14 L4,34 L-10,36 L-8,-6 L-24,-10 Z" fill="#111415"/>
+    <circle cx="-6" cy="-70" r="10" fill="#111415"/>
+    <path d="M-28,-74 C-14,-88 4,-88 18,-74 C4,-72 -12,-72 -28,-74 Z" fill="#111415" stroke="#f4eddd" stroke-width="1.2"/>
+    <path d="M-6,-84 L-4,-94 L0,-84 Z" fill="#e3ba76"/>
+
+    <!-- Raised Sword Arm & Sweeping Cavalry Saber -->
+    <path d="M6,-52 L34,-76 L42,-68 L14,-40 Z" fill="#111415" stroke="#e3ba76" stroke-width="1"/>
+    <circle cx="38" cy="-74" r="5" fill="none" stroke="#e3ba76" stroke-width="1.6"/>
+    <path d="M40,-76 C58,-102 74,-128 84,-154 C76,-126 62,-98 44,-72 Z" fill="#f4eddd" stroke="#e3ba76" stroke-width="0.9"/>
+
+    <!-- Officer Coat & Cloak Engraving Lines -->
+    <g stroke="#e3ba76" stroke-width="0.9" stroke-opacity="0.6" fill="none">
+      <path d="M-20,-48 L4,-48 M-20,-38 L4,-38 M-20,-28 L4,-28"/>
+      <path d="M-24,-44 C-46,-36 -66,-24 -84,-10"/>
+    </g>
+  </g>
+
+  <!-- Foreground Dark Embankment & Framing Silhouettes -->
+  <path d="M0,362 Q160,348 340,368 T660,358 L800,348 L800,500 L0,500 Z" fill="url(#ground-grad)"/>
+  <path d="M0,362 Q160,348 340,368 T660,358 L800,348 L800,500 L0,500 Z" fill="url(#hatch-cross-dense)" opacity="0.72"/>
+  <path d="M0,362 Q160,348 340,368 T660,358 L800,348" fill="none" stroke="#e3ba76" stroke-width="1.4" stroke-opacity="0.65"/>
+
+  <!-- Engraved Ground Furrows -->
+  <g stroke="#bdb6a9" stroke-opacity="0.22" stroke-width="1" fill="none">
+    <path d="M25,405 Q190,392 365,412 T760,398"/>
+    <path d="M10,438 Q210,425 415,442 T790,430"/>
+    <path d="M40,470 Q250,458 465,475 T775,465"/>
+  </g>
+
+  <!-- Foreground Broken Cannon Wheel Silhouette (Bottom Left) -->
+  <g transform="translate(88, 435) rotate(-14)" stroke="#111415" fill="none">
+    <circle cx="0" cy="0" r="48" stroke-width="8"/>
+    <circle cx="0" cy="0" r="48" stroke="#e3ba76" stroke-width="1" stroke-opacity="0.55"/>
+    <circle cx="0" cy="0" r="10" fill="#111415" stroke="#e3ba76" stroke-width="1"/>
+    <line x1="-46" y1="0" x2="46" y2="0" stroke-width="4.5"/>
+    <line x1="0" y1="-46" x2="0" y2="46" stroke-width="4.5"/>
+    <line x1="-33" y1="-33" x2="33" y2="33" stroke-width="4.5"/>
+    <line x1="-33" y1="33" x2="33" y2="-33" stroke-width="4.5"/>
+  </g>
+
+  <!-- Foreground Grass & Earth Clods (Bottom Right) -->
+  <path d="M680,445 L692,415 L700,445 L716,408 L722,446 L742,418 L745,448 L770,422 L772,452 Z" fill="#111415"/>
+
+  <!-- Edge Vignette & Fine Grain Overlay -->
+  <rect width="800" height="500" fill="url(#vignette)" pointer-events="none"/>
+  <rect width="800" height="500" filter="url(#grain)" opacity="0.11" pointer-events="none"/>
+</svg>
