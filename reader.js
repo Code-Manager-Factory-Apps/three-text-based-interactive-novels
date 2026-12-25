@@ -134,6 +134,7 @@ export function mount(root, id, book) {
 
   function showResult() {
     clear(feedback);
+    feedback.classList.remove('is-visible', 'is-success', 'is-failure');
     if (!state.result) return;
     feedback.classList.add('is-visible');
     feedback.classList.toggle('is-success', state.result.passed === true);
@@ -142,9 +143,9 @@ export function mount(root, id, book) {
     status.className = 'reader-result-status';
     status.textContent = state.result.passed === true ? 'Check passed' : state.result.passed === false ? 'Check failed' : 'Outcome';
     feedback.append(status);
-    const text = document.createElement('p');
+    const text = document.createElement('div');
     text.className = 'reader-result-text';
-    appendFormatted(text, state.result.text || '');
+    appendParagraphs(text, state.result.text || '');
     feedback.append(text);
     const changes = feedbackLines(state.result);
     if (changes.length) {
@@ -222,13 +223,12 @@ export function mount(root, id, book) {
     }
     if (recoverFocus) {
       (choices.querySelector('button') || heading).focus({ preventScroll: true });
-      scene.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      (state.phase === 'result' ? feedback : scene).scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     }
   }
 
   function restartBook(replay = false) {
-    const prompt = replay ? 'Begin this book again from the first chapter?' : 'Start this book over and replace its saved progress?';
-    if (!window.confirm(prompt)) return;
+    if (!replay && !window.confirm('Start this book over and replace its saved progress?')) return;
     state = fresh(book);
     save(book, state);
     render({ recoverFocus: true });

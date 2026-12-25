@@ -206,6 +206,7 @@
 }
 
 .reader-feedback {
+  scroll-margin-top: 112px;
   display: none;
   margin-top: 28px;
   padding: 17px 18px 15px;

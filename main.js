@@ -3,7 +3,6 @@ import powder from './stories/powder.js';
 import dust from './stories/dust.js';
 import watch from './stories/watch.js';
 import { load } from './engine.js';
-import schema from './site.schema.json' with { type: 'json' };
 
 const books = { powder, dust, watch };
 const routes = { powder: './powder.html', dust: './dust.html', watch: './watch.html' };
@@ -70,7 +69,8 @@ function makeCard(item, index) {
   return article;
 }
 
-function renderLibrary(root) {
+async function renderLibrary(root) {
+  const schema = await fetch('./site.schema.json').then(response => response.json());
   const { meta, hero, sections, footer } = schema;
   document.title = meta.title;
   const section = sections[0];

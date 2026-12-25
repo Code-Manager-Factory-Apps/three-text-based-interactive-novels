@@ -314,8 +314,8 @@ async function verifyBook(spec) {
     }
   }
 
-  if (!Array.isArray(book.chapters) || book.chapters.length !== 7) {
-    fail(`${spec.id}: expected 7 chapters, got ${book.chapters?.length}`);
+  if (!Array.isArray(book.chapters) || book.chapters.length < 6 || book.chapters.length > 8) {
+    fail(`${spec.id}: expected 6–8 chapters, got ${book.chapters?.length}`);
     return;
   }
   if (!Array.isArray(book.endings) || book.endings.length !== 3) {

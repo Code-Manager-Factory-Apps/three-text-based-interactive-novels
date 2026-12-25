@@ -49,7 +49,7 @@ const dust = {
           }
         },
         {
-          label: '[Nerve 35] March straight to Bellini’s Fiat and challenge his bearings before filing anything.',
+          label: 'March straight to Bellini’s Fiat and challenge his bearings before filing anything.',
           check: ['Nerve', 35],
           win: {
             text:
@@ -88,7 +88,7 @@ const dust = {
       },
       choices: [
         {
-          label: '[Engineering 34] Run a 24-hour piezometer drawdown test on both the well and the rig sump.',
+          label: 'Run a 24-hour piezometer drawdown test on both the well and the rig sump.',
           check: ['Engineering', 34],
           win: {
             text:
@@ -158,7 +158,7 @@ const dust = {
       },
       choices: [
         {
-          label: '[Negotiation 36] Play Bellini along to extract the name of his London backer and his drilling timetable.',
+          label: 'Play Bellini along to extract the name of his London backer and his drilling timetable.',
           check: ['Negotiation', 36],
           win: {
             text:
@@ -227,7 +227,7 @@ const dust = {
       },
       choices: [
         {
-          label: '[Standing 38] Present the full geological cross-section and propose a joint tribal-company water trust.',
+          label: 'Present the full geological cross-section and propose a joint tribal-company water trust.',
           check: ['Standing', 38],
           win: {
             text:
@@ -293,7 +293,7 @@ const dust = {
       },
       choices: [
         {
-          label: '[Engineering 42] Calculate the mud-weight ratio on the fly and lead Saleh’s crew to choke the blowout preventer.',
+          label: 'Calculate the mud-weight ratio on the fly and lead Saleh’s crew to choke the blowout preventer.',
           check: ['Engineering', 42],
           win: {
             text:
@@ -310,7 +310,7 @@ const dust = {
           }
         },
         {
-          label: '[Nerve 40] Dash through the sour-gas haze to cut the donkey-engine steam line before it sparks.',
+          label: 'Dash through the sour-gas haze to cut the donkey-engine steam line before it sparks.',
           check: ['Nerve', 40],
           win: {
             text:
@@ -366,7 +366,7 @@ const dust = {
       },
       choices: [
         {
-          label: '[Nerve 44] Refuse to falsify the blowout report and threaten to cable the Mandate Commissioner directly.',
+          label: 'Refuse to falsify the blowout report and threaten to cable the Mandate Commissioner directly.',
           check: ['Nerve', 44],
           win: {
             text:
@@ -430,7 +430,7 @@ const dust = {
       },
       choices: [
         {
-          label: '[Negotiation 48] Bind all three parties to a permanent Water-and-Royalty Charter carved in Arabic and English.',
+          label: 'Bind all three parties to a permanent Water-and-Royalty Charter carved in Arabic and English.',
           check: ['Negotiation', 48],
           win: {
             text:
@@ -447,7 +447,7 @@ const dust = {
           }
         },
         {
-          label: '[Engineering 48] Commission the double-cased relief well that seals the aquifer permanently from the oil bore.',
+          label: 'Commission the double-cased relief well that seals the aquifer permanently from the oil bore.',
           check: ['Engineering', 48],
           win: {
             text:
