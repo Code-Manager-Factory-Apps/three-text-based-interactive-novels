@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <!-- Sky & Luminous Desert Horizon -->
+    <linearGradient id="sky-dust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111415"/>
+      <stop offset="34%" stop-color="#1c2021"/>
+      <stop offset="62%" stop-color="#6b3e28"/>
+      <stop offset="84%" stop-color="#d67f4a"/>
+      <stop offset="100%" stop-color="#f29c65"/>
+    </linearGradient>
+
+    <radialGradient id="sun-haze" cx="50%" cy="54%" r="46%">
+      <stop offset="0%" stop-color="#f4eddd" stop-opacity="0.95"/>
+      <stop offset="25%" stop-color="#f29c65" stop-opacity="0.76"/>
+      <stop offset="60%" stop-color="#9e532b" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#111415" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="plume-grad" x1="0" y1="1" x2="0.4" y2="0">
+      <stop offset="0%" stop-color="#111415" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#2a1f1c" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#f29c65" stop-opacity="0.22"/>
+    </linearGradient>
+
+    <linearGradient id="dune-lit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e38d58"/>
+      <stop offset="55%" stop-color="#8b4d2c"/>
+      <stop offset="100%" stop-color="#28201d"/>
+    </linearGradient>
+
+    <linearGradient id="dune-shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c2021"/>
+      <stop offset="45%" stop-color="#151819"/>
+      <stop offset="100%" stop-color="#111415"/>
+    </linearGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="65%">
+      <stop offset="55%" stop-color="#111415" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#111415" stop-opacity="0.75"/>
+    </radialGradient>
+
+    <!-- Engraving Crosshatch Patterns -->
+    <pattern id="hatch-sky-dust" width="10" height="5" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2.5" x2="10" y2="2.5" stroke="#f29c65" stroke-width="0.55" stroke-opacity="0.18"/>
+    </pattern>
+
+    <pattern id="hatch-slip-left" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#111415" stroke-width="1.15" stroke-opacity="0.62"/>
+    </pattern>
+
+    <pattern id="hatch-slip-right" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#111415" stroke-width="1.1" stroke-opacity="0.58"/>
+    </pattern>
+
+    <pattern id="hatch-ochre" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#f29c65" stroke-width="0.7" stroke-opacity="0.32"/>
+    </pattern>
+
+    <pattern id="hatch-cross-fg" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0,0 L6,6 M6,0 L0,6" stroke="#111415" stroke-width="0.95" stroke-opacity="0.65"/>
+    </pattern>
+
+    <!-- Fine Engraving Grain -->
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="29" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="mono"/>
+      <feComponentTransfer in="mono" result="contrast">
+        <feFuncR type="linear" slope="1.5" intercept="-0.25"/>
+        <feFuncG type="linear" slope="1.5" intercept="-0.25"/>
+        <feFuncB type="linear" slope="1.5" intercept="-0.25"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- Sky & Luminous Solar Horizon -->
+  <rect width="800" height="500" fill="url(#sky-dust)"/>
+  <rect width="800" height="320" fill="url(#hatch-sky-dust)"/>
+  <ellipse cx="400" cy="270" rx="380" ry="185" fill="url(#sun-haze)"/>
+
+  <!-- Low Blazing Desert Sun Disc -->
+  <circle cx="400" cy="268" r="56" fill="#f4eddd" fill-opacity="0.52"/>
+  <circle cx="400" cy="268" r="76" fill="none" stroke="#f4eddd" stroke-width="0.8" stroke-opacity="0.28"/>
+
+  <!-- Engraved Wind & Dust-Haze Sky Lines -->
+  <g stroke="#f29c65" stroke-opacity="0.22" stroke-width="0.85" fill="none">
+    <path d="M20,64 Q240,56 460,64 T780,58"/>
+    <path d="M0,96 Q220,88 440,94 T800,90"/>
+    <path d="M15,132 Q250,124 470,130 T790,124"/>
+    <path d="M0,168 Q230,162 450,166 T800,160"/>
+  </g>
+
+  <!-- Distant Flat-Topped Mesas & Escarpment -->
+  <path d="M0,252 L48,252 L64,228 L138,228 L156,246 L245,250 L270,265 L0,275 Z" fill="#2c221e"/>
+  <path d="M555,255 L605,232 L690,232 L708,248 L800,245 L800,280 L540,275 Z" fill="#2c221e"/>
+  <path d="M0,252 L48,252 L64,228 L138,228 L156,246 L245,250 L270,265 L0,275 Z" fill="url(#hatch-slip-left)"/>
+  <path d="M555,255 L605,232 L690,232 L708,248 L800,245 L800,280 L540,275 Z" fill="url(#hatch-slip-right)"/>
+
+  <!-- Background Dune Ridges -->
+  <path d="M0,295 C120,262 230,272 340,292 C465,264 600,258 800,288 L800,370 L0,370 Z" fill="url(#dune-lit)"/>
+  <!-- Sharp Dune Slip-Face Shadows -->
+  <path d="M0,295 C120,262 195,274 265,305 L0,340 Z" fill="url(#dune-shadow)"/>
+  <path d="M0,295 C120,262 195,274 265,305 L0,340 Z" fill="url(#hatch-slip-left)"/>
+  <path d="M475,272 C575,258 675,265 800,288 L800,355 L520,335 Z" fill="url(#dune-shadow)"/>
+  <path d="M475,272 C575,258 675,265 800,288 L800,355 L520,335 Z" fill="url(#hatch-slip-right)"/>
+  <!-- Dune Crest Rim Highlights -->
+  <path d="M0,295 C120,262 230,272 340,292 M465,273 C580,258 680,265 800,288" fill="none" stroke="#f4eddd" stroke-width="1.2" stroke-opacity="0.65"/>
+
+  <!-- Midground Sweeping Dune Valley -->
+  <path d="M0,334 C145,312 275,332 400,348 C535,322 665,310 800,336 L800,450 L0,450 Z" fill="#211d1a"/>
+  <path d="M0,334 C145,312 275,332 400,348 C535,322 665,310 800,336 L800,450 L0,450 Z" fill="url(#hatch-ochre)" opacity="0.6"/>
+  <path d="M0,334 C145,312 275,332 400,348 C535,322 665,310 800,336" fill="none" stroke="#f29c65" stroke-width="1.3" stroke-opacity="0.72"/>
+
+  <!-- Distant Surveyor Tripod Silhouette (Left Ridge) -->
+  <g transform="translate(132, 314)" stroke="#111415" stroke-width="1.8" stroke-linecap="round">
+    <line x1="0" y1="0" x2="-9" y2="22"/>
+    <line x1="0" y1="0" x2="9" y2="22"/>
+    <line x1="0" y1="0" x2="1" y2="24"/>
+    <rect x="-4" y="-5" width="8" height="4" fill="#111415" stroke="#f29c65" stroke-width="0.6"/>
+  </g>
+
+  <!-- Rising Dark Gusher / Vapor Plume Behind Derrick Crown -->
+  <g id="gusher-plume">
+    <path d="M396,108 C392,82 378,60 364,40 C388,46 402,30 416,18 C426,38 446,44 468,36 C452,58 432,80 406,108 Z" fill="url(#plume-grad)"/>
+    <path d="M398,108 C396,86 388,68 380,52 M404,108 C412,84 426,64 440,48" stroke="#f29c65" stroke-width="0.9" stroke-opacity="0.45" fill="none"/>
+  </g>
+
+  <!-- FOCAL SUBJECT: 1920s Oil Derrick & Camp Centered at (400, 260) -->
+  <g id="oil-derrick">
+    <!-- Guy Wires Anchored to Dune Slopes -->
+    <g stroke="#111415" stroke-width="1.1" stroke-opacity="0.85">
+      <line x1="388" y1="114" x2="245" y2="338"/>
+      <line x1="412" y1="114" x2="560" y2="338"/>
+      <line x1="382" y1="168" x2="285" y2="342"/>
+      <line x1="418" y1="168" x2="520" y2="342"/>
+    </g>
+
+    <!-- Derrick Outer Legs & Crown Block -->
+    <path d="M388,108 L412,108 L448,358 L352,358 Z" fill="none" stroke="#111415" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M388,108 L412,108 L448,358 L352,358 Z" fill="none" stroke="#f29c65" stroke-width="0.9" stroke-opacity="0.65"/>
+
+    <!-- Crown Block & Pulley Sheave -->
+    <rect x="383" y="96" width="34" height="12" fill="#111415" stroke="#f29c65" stroke-width="1"/>
+    <circle cx="400" cy="96" r="6" fill="#1c2021" stroke="#f4eddd" stroke-width="1.2"/>
+    <!-- Vertical Drill Cable -->
+    <line x1="400" y1="102" x2="400" y2="358" stroke="#f4eddd" stroke-width="1" stroke-opacity="0.7"/>
+
+    <!-- Horizontal Derrick Girts (7 Tiers) -->
+    <g stroke="#111415" stroke-width="2.6">
+      <line x1="384" y1="142" x2="416" y2="142"/>
+      <line x1="379" y1="176" x2="421" y2="176"/>
+      <line x1="374" y1="210" x2="426" y2="210"/>
+      <line x1="369" y1="246" x2="431" y2="246"/>
+      <line x1="364" y1="282" x2="436" y2="282"/>
+      <line x1="358" y1="318" x2="442" y2="318"/>
+    </g>
+
+    <!-- Crisp X-Bracing Lattice -->
+    <g stroke="#111415" stroke-width="1.75">
+      <!-- Tier 1 -->
+      <line x1="388" y1="108" x2="416" y2="142"/><line x1="412" y1="108" x2="384" y2="142"/>
+      <!-- Tier 2 -->
+      <line x1="384" y1="142" x2="421" y2="176"/><line x1="416" y1="142" x2="379" y2="176"/>
+      <!-- Tier 3 -->
+      <line x1="379" y1="176" x2="426" y2="210"/><line x1="421" y1="176" x2="374" y2="210"/>
+      <!-- Tier 4 -->
+      <line x1="374" y1="210" x2="431" y2="246"/><line x1="426" y1="210" x2="369" y2="246"/>
+      <!-- Tier 5 -->
+      <line x1="369" y1="246" x2="436" y2="282"/><line x1="431" y1="246" x2="364" y2="282"/>
+      <!-- Tier 6 -->
+      <line x1="364" y1="282" x2="442" y2="318"/><line x1="436" y1="282" x2="358" y2="318"/>
+      <!-- Tier 7 -->
+      <line x1="358" y1="318" x2="448" y2="358"/><line x1="442" y1="318" x2="352" y2="358"/>
+    </g>
+
+    <!-- Derrick Rim-Light Highlights on Left & Right Faces -->
+    <g stroke="#f4eddd" stroke-width="0.7" stroke-opacity="0.45">
+      <line x1="388" y1="108" x2="352" y2="358"/>
+      <line x1="412" y1="108" x2="448" y2="358"/>
+    </g>
+
+    <!-- Derrick Platform, Walking Beam & Bull Wheel -->
+    <rect x="336" y="346" width="128" height="14" fill="#111415" stroke="#f29c65" stroke-width="0.9"/>
+    <!-- Samson Post & Walking Beam -->
+    <polygon points="325,346 333,314 341,346" fill="#111415"/>
+    <line x1="296" y1="322" x2="372" y2="306" stroke="#111415" stroke-width="5" stroke-linecap="round"/>
+    <line x1="296" y1="322" x2="372" y2="306" stroke="#f29c65" stroke-width="0.9"/>
+
+    <!-- Boiler / Pump Shack (Left of Derrick) -->
+    <path d="M276,356 L276,326 L328,320 L328,356 Z" fill="#111415" stroke="#f29c65" stroke-width="0.9"/>
+    <rect x="292" y="294" width="6" height="28" fill="#111415"/>
+    <rect x="306" y="300" width="5" height="22" fill="#111415"/>
+    <!-- Lit Shack Window -->
+    <rect x="286" y="334" width="10" height="8" fill="#f4eddd" fill-opacity="0.8"/>
+
+    <!-- Cylindrical Oil Storage Tank (Right of Derrick) -->
+    <path d="M468,356 L468,312 C488,306 516,306 536,312 L536,356 Z" fill="#111415" stroke="#f29c65" stroke-width="1"/>
+    <ellipse cx="502" cy="312" rx="34" ry="5" fill="#1c2021" stroke="#f29c65" stroke-width="0.9"/>
+    <g stroke="#f29c65" stroke-width="0.7" stroke-opacity="0.45">
+      <line x1="468" y1="326" x2="536" y2="326"/>
+      <line x1="468" y1="340" x2="536" y2="340"/>
+    </g>
+  </g>
+
+  <!-- Foreground Sweeping Dune Ridges & Pipeline -->
+  <!-- Left Foreground Dune -->
+  <path d="M0,364 C135,342 265,370 390,404 L430,500 L0,500 Z" fill="url(#dune-shadow)"/>
+  <path d="M0,364 C135,342 265,370 390,404 L430,500 L0,500 Z" fill="url(#hatch-cross-fg)" opacity="0.68"/>
+  <path d="M0,364 C135,342 265,370 390,404" fill="none" stroke="#f29c65" stroke-width="1.5" stroke-opacity="0.78"/>
+
+  <!-- Right Foreground Dune -->
+  <path d="M310,430 C460,388 625,350 800,368 L800,500 L280,500 Z" fill="#141617"/>
+  <path d="M310,430 C460,388 625,350 800,368 L800,500 L280,500 Z" fill="url(#hatch-slip-right)" opacity="0.82"/>
+  <path d="M310,430 C460,388 625,350 800,368" fill="none" stroke="#f4eddd" stroke-width="1.3" stroke-opacity="0.62"/>
+
+  <!-- Engraved Wind-Rippled Sand Lines -->
+  <g stroke="#f29c65" stroke-opacity="0.28" stroke-width="0.95" fill="none">
+    <path d="M18,402 Q130,386 245,414"/>
+    <path d="M8,434 Q145,418 285,446"/>
+    <path d="M25,468 Q175,452 330,478"/>
+    <path d="M485,424 Q635,392 785,406"/>
+    <path d="M445,456 Q615,426 790,438"/>
+    <path d="M415,486 Q605,460 785,470"/>
+  </g>
+
+  <!-- Snaking Surface Pipeline Across Foreground -->
+  <path d="M510,356 C520,385 570,400 630,425 C685,448 745,472 800,492" fill="none" stroke="#111415" stroke-width="5"/>
+  <path d="M510,356 C520,385 570,400 630,425 C685,448 745,472 800,492" fill="none" stroke="#f29c65" stroke-width="1" stroke-opacity="0.6"/>
+
+  <!-- Foreground Desert Scrub Silhouettes -->
+  <path d="M58,452 L50,432 M58,452 L58,426 M58,452 L67,434 M62,452 L73,440" stroke="#111415" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M722,462 L714,442 M722,462 L724,436 M722,462 L733,444" stroke="#111415" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Edge Vignette & Fine Grain Overlay -->
+  <rect width="800" height="500" fill="url(#vignette)" pointer-events="none"/>
+  <rect width="800" height="500" filter="url(#grain)" opacity="0.11" pointer-events="none"/>
+</svg>

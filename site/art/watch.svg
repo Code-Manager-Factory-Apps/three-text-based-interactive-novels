@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <!-- Deep Space & Luminous Planetary Limb Gradients -->
+    <linearGradient id="space-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111415"/>
+      <stop offset="55%" stop-color="#14191c"/>
+      <stop offset="100%" stop-color="#1c2429"/>
+    </linearGradient>
+
+    <radialGradient id="nebula-glow" cx="52%" cy="64%" r="54%">
+      <stop offset="0%" stop-color="#f4eddd" stop-opacity="0.34"/>
+      <stop offset="32%" stop-color="#8ec9e9" stop-opacity="0.45"/>
+      <stop offset="68%" stop-color="#2a4a5e" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#111415" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="planet-body" cx="44%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#d8effa"/>
+      <stop offset="22%" stop-color="#8ec9e9"/>
+      <stop offset="52%" stop-color="#2d4c5e"/>
+      <stop offset="78%" stop-color="#172026"/>
+      <stop offset="100%" stop-color="#111415"/>
+    </radialGradient>
+
+    <radialGradient id="limb-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="82%" stop-color="#8ec9e9" stop-opacity="0"/>
+      <stop offset="94%" stop-color="#8ec9e9" stop-opacity="0.55"/>
+      <stop offset="98%" stop-color="#f4eddd" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#8ec9e9" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="thruster-glow" x1="1" y1="0.5" x2="0" y2="0.5">
+      <stop offset="0%" stop-color="#f4eddd" stop-opacity="0.98"/>
+      <stop offset="35%" stop-color="#8ec9e9" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#8ec9e9" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="65%">
+      <stop offset="58%" stop-color="#111415" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#111415" stop-opacity="0.72"/>
+    </radialGradient>
+
+    <!-- Engraving Crosshatch Patterns -->
+    <pattern id="hatch-space" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#8ec9e9" stroke-width="0.55" stroke-opacity="0.1"/>
+    </pattern>
+
+    <pattern id="hatch-planet" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#111415" stroke-width="1.1" stroke-opacity="0.55"/>
+    </pattern>
+
+    <pattern id="hatch-hull" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#111415" stroke-width="1" stroke-opacity="0.6"/>
+    </pattern>
+
+    <pattern id="hatch-ring" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#8ec9e9" stroke-width="0.7" stroke-opacity="0.35"/>
+    </pattern>
+
+    <!-- Planet Clip Path -->
+    <clipPath id="planet-clip">
+      <circle cx="490" cy="490" r="245"/>
+    </clipPath>
+
+    <!-- Fine Engraving Grain -->
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="43" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="mono"/>
+      <feComponentTransfer in="mono" result="contrast">
+        <feFuncR type="linear" slope="1.5" intercept="-0.25"/>
+        <feFuncG type="linear" slope="1.5" intercept="-0.25"/>
+        <feFuncB type="linear" slope="1.5" intercept="-0.25"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- Deep Space Base & Luminous Nebula Glow -->
+  <rect width="800" height="500" fill="url(#space-bg)"/>
+  <rect width="800" height="500" fill="url(#hatch-space)"/>
+  <ellipse cx="440" cy="330" rx="410" ry="230" fill="url(#nebula-glow)"/>
+
+  <!-- Engraved Starfield -->
+  <g fill="#f4eddd">
+    <circle cx="58" cy="48" r="1.4" opacity="0.85"/><circle cx="112" cy="88" r="1" opacity="0.6"/>
+    <circle cx="164" cy="36" r="1.6" opacity="0.9"/><circle cx="238" cy="74" r="1.1" opacity="0.7"/>
+    <circle cx="310" cy="42" r="1.3" opacity="0.8"/><circle cx="386" cy="96" r="0.9" opacity="0.55"/>
+    <circle cx="452" cy="38" r="1.5" opacity="0.85"/><circle cx="528" cy="78" r="1.1" opacity="0.65"/>
+    <circle cx="614" cy="46" r="1.7" opacity="0.9"/><circle cx="695" cy="92" r="1.2" opacity="0.75"/>
+    <circle cx="748" cy="54" r="1.4" opacity="0.85"/><circle cx="72" cy="148" r="1.1" opacity="0.65"/>
+    <circle cx="144" cy="182" r="1.5" opacity="0.8"/><circle cx="206" cy="134" r="0.9" opacity="0.55"/>
+    <circle cx="668" cy="164" r="1.3" opacity="0.8"/><circle cx="742" cy="138" r="1" opacity="0.65"/>
+    <circle cx="48" cy="244" r="1.2" opacity="0.7"/><circle cx="116" cy="286" r="1" opacity="0.6"/>
+    <circle cx="764" cy="222" r="1.4" opacity="0.8"/><circle cx="88" cy="368" r="1.1" opacity="0.55"/>
+  </g>
+  <!-- 4-Point Engraved Beacon Stars -->
+  <g fill="#8ec9e9">
+    <path d="M164,30 L166,35 L171,36 L166,37 L164,42 L162,37 L157,36 L162,35 Z" opacity="0.9"/>
+    <path d="M614,40 L616,45 L621,46 L616,47 L614,52 L612,47 L607,46 L612,45 Z" opacity="0.9"/>
+    <path d="M718,194 L719.5,198 L724,199 L719.5,200 L718,204 L716.5,200 L712,199 L716.5,198 Z" opacity="0.85"/>
+    <path d="M96,112 L97.5,116 L102,117 L97.5,118 L96,122 L94.5,118 L90,117 L94.5,116 Z" opacity="0.75"/>
+  </g>
+
+  <!-- Distant Moonlet (Upper Left) -->
+  <g transform="translate(128, 128)">
+    <circle cx="0" cy="0" r="22" fill="#182024" stroke="#8ec9e9" stroke-width="0.9" stroke-opacity="0.65"/>
+    <path d="M-14,-16 A22,22 0 0,1 18,12 A18,18 0 0,0 -14,-16 Z" fill="#8ec9e9" fill-opacity="0.55"/>
+    <circle cx="-4" cy="-2" r="3.5" fill="#111415" opacity="0.6"/>
+    <circle cx="6" cy="7" r="2.2" fill="#111415" opacity="0.6"/>
+  </g>
+
+  <!-- Back Half of Planetary Rings (Behind Planet) -->
+  <g transform="translate(490, 490) rotate(-14)">
+    <path d="M-430,0 A430,96 0 0,1 430,0" fill="none" stroke="#8ec9e9" stroke-width="26" stroke-opacity="0.28"/>
+    <path d="M-392,0 A392,86 0 0,1 392,0" fill="none" stroke="#f4eddd" stroke-width="10" stroke-opacity="0.32"/>
+    <path d="M-355,0 A355,76 0 0,1 355,0" fill="none" stroke="#8ec9e9" stroke-width="14" stroke-opacity="0.22"/>
+    <path d="M-430,0 A430,96 0 0,1 430,0" fill="none" stroke="#8ec9e9" stroke-width="1" stroke-opacity="0.5"/>
+  </g>
+
+  <!-- Ringed Planet Body -->
+  <g id="ringed-planet">
+    <!-- Atmospheric Halo -->
+    <circle cx="490" cy="490" r="256" fill="url(#limb-halo)"/>
+    <!-- Planet Sphere -->
+    <circle cx="490" cy="490" r="245" fill="url(#planet-body)"/>
+
+    <!-- Engraved Latitude Cloud Bands & Terminator Crosshatching -->
+    <g clip-path="url(#planet-clip)">
+      <path d="M230,360 Q480,320 750,375" fill="none" stroke="#f4eddd" stroke-width="1.2" stroke-opacity="0.35"/>
+      <path d="M220,395 Q485,355 760,410" fill="none" stroke="#8ec9e9" stroke-width="1.4" stroke-opacity="0.32"/>
+      <path d="M220,435 Q490,398 765,448" fill="none" stroke="#111415" stroke-width="2" stroke-opacity="0.45"/>
+      <path d="M225,472 Q495,436 765,485" fill="none" stroke="#8ec9e9" stroke-width="1" stroke-opacity="0.25"/>
+      <!-- Shadowed Lower-Right Hemisphere Crosshatching -->
+      <path d="M350,310 C490,335 615,405 685,520 L760,520 L760,240 L350,240 Z" fill="url(#hatch-planet)" opacity="0.55" transform="translate(0, 120)"/>
+    </g>
+
+    <!-- Crisp Luminous Planetary Limb -->
+    <path d="M262,400 A245,245 0 0,1 672,328" fill="none" stroke="#f4eddd" stroke-width="1.8" stroke-opacity="0.88"/>
+  </g>
+
+  <!-- Front Half of Planetary Rings (Crossing Over Planet) -->
+  <g transform="translate(490, 490) rotate(-14)">
+    <path d="M-430,0 A430,96 0 0,0 430,0" fill="none" stroke="#8ec9e9" stroke-width="24" stroke-opacity="0.34"/>
+    <path d="M-430,0 A430,96 0 0,0 430,0" fill="none" stroke="url(#hatch-ring)" stroke-width="24"/>
+    <path d="M-394,0 A394,86 0 0,0 394,0" fill="none" stroke="#f4eddd" stroke-width="9" stroke-opacity="0.42"/>
+    <!-- Cassini-style Dark Division -->
+    <path d="M-374,0 A374,81 0 0,0 374,0" fill="none" stroke="#111415" stroke-width="4.5" stroke-opacity="0.85"/>
+    <path d="M-352,0 A352,75 0 0,0 352,0" fill="none" stroke="#8ec9e9" stroke-width="12" stroke-opacity="0.28"/>
+    <path d="M-442,0 A442,99 0 0,0 442,0" fill="none" stroke="#f4eddd" stroke-width="0.9" stroke-opacity="0.5"/>
+  </g>
+
+  <!-- Subtle Orbital Graticule Arcs (No Text/Numbers) -->
+  <g stroke="#8ec9e9" stroke-opacity="0.18" stroke-width="0.8" stroke-dasharray="4 6" fill="none">
+    <path d="M90,260 Q380,180 710,275"/>
+    <circle cx="400" cy="252" r="168"/>
+  </g>
+
+  <!-- FOCAL SUBJECT: Deep-Space Patrol Craft Centered at (400, 260) -->
+  <g id="patrol-craft" transform="translate(400, 248) rotate(-8)">
+    <!-- Twin Engine Thruster Plumes -->
+    <path d="M-138,-22 L-252,-30 L-252,-12 L-138,-14 Z" fill="url(#thruster-glow)"/>
+    <path d="M-132,20 L-238,14 L-238,28 L-132,26 Z" fill="url(#thruster-glow)"/>
+    <!-- Core Hot Plasma Streaks -->
+    <line x1="-138" y1="-18" x2="-205" y2="-20" stroke="#f4eddd" stroke-width="2.2" stroke-opacity="0.9"/>
+    <line x1="-132" y1="22" x2="-192" y2="21" stroke="#f4eddd" stroke-width="2" stroke-opacity="0.85"/>
+
+    <!-- Port (Far) Outrigger Engine Nacelle -->
+    <path d="M-140,-28 L-58,-32 L-42,-16 L-138,-12 Z" fill="#182024" stroke="#8ec9e9" stroke-width="1"/>
+
+    <!-- Main Armored Hull Silhouette -->
+    <path d="
+      M -126,-10
+      L -92,-24
+      L -34,-26
+      L 48,-16
+      L 158,-2
+      L 176,4
+      L 142,14
+      L 52,24
+      L -46,28
+      L -108,22
+      L -126,10
+      Z"
+      fill="#111415" stroke="#8ec9e9" stroke-width="1.4"/>
+
+    <!-- Crosshatched Ventral Shadow Hull Plating -->
+    <path d="M-120,6 L156,4 L142,14 L52,24 L-46,28 L-108,22 Z" fill="url(#hatch-hull)" opacity="0.85"/>
+
+    <!-- Bridge Superstructure & Sensor Mast -->
+    <path d="M-54,-25 L-42,-46 L-12,-46 L6,-22 Z" fill="#111415" stroke="#f4eddd" stroke-width="1.1"/>
+    <!-- Comms Spire & Dorsal Radar Array -->
+    <line x1="-30" y1="-46" x2="-30" y2="-68" stroke="#8ec9e9" stroke-width="1.4"/>
+    <line x1="-36" y1="-60" x2="-24" y2="-60" stroke="#f4eddd" stroke-width="1.1"/>
+    <line x1="-22" y1="-46" x2="-16" y2="-58" stroke="#8ec9e9" stroke-width="1"/>
+    <!-- Lit Bridge Viewports -->
+    <rect x="-24" y="-40" width="9" height="3" fill="#f4eddd"/>
+    <rect x="-12" y="-39" width="6" height="2.5" fill="#8ec9e9"/>
+
+    <!-- Dorsal Spine & Forward Prow Sensor Lance -->
+    <line x1="158" y1="-2" x2="196" y2="2" stroke="#f4eddd" stroke-width="1.5"/>
+    <path d="M-86,-22 L48,-15 L154,-1" fill="none" stroke="#f4eddd" stroke-width="1.3" stroke-opacity="0.82"/>
+
+    <!-- Starboard (Near) Outrigger Engine Nacelle & Pylon -->
+    <path d="M-66,14 L-92,14 L-104,28 L-68,28 Z" fill="#1c2021" stroke="#8ec9e9" stroke-width="0.9"/>
+    <path d="M-134,12 L-46,10 L-32,20 L-44,30 L-134,28 Z" fill="#111415" stroke="#8ec9e9" stroke-width="1.2"/>
+    <line x1="-128" y1="16" x2="-48" y2="15" stroke="#f4eddd" stroke-width="0.9" stroke-opacity="0.7"/>
+
+    <!-- Engraved Hull Panel Seams & Turret Hardpoints -->
+    <g stroke="#8ec9e9" stroke-width="0.8" stroke-opacity="0.55" fill="none">
+      <line x1="-16" y1="-22" x2="-10" y2="24"/>
+      <line x1="36" y1="-16" x2="40" y2="22"/>
+      <line x1="92" y1="-10" x2="94" y2="16"/>
+      <line x1="-90" y1="2" x2="150" y2="3"/>
+    </g>
+    <!-- Dorsal & Ventral Point-Defense Turrets -->
+    <path d="M58,-15 L72,-15 L76,-19 L62,-19 Z" fill="#1c2021" stroke="#f4eddd" stroke-width="0.8"/>
+    <line x1="74" y1="-18" x2="88" y2="-21" stroke="#f4eddd" stroke-width="1"/>
+    <circle cx="88" cy="3" r="1.8" fill="#f4eddd"/>
+    <circle cx="122" cy="3" r="1.5" fill="#8ec9e9"/>
+  </g>
+
+  <!-- Edge Vignette & Fine Grain Overlay -->
+  <rect width="800" height="500" fill="url(#vignette)" pointer-events="none"/>
+  <rect width="800" height="500" filter="url(#grain)" opacity="0.1" pointer-events="none"/>
+</svg>
